@@ -1,8 +1,7 @@
 <?php
-
 function plugin_opsdiskdisplay_install()
 {
-    // Mevcut GLPI disk envanteri salt okunur kullanılır; tablo oluşturulmaz.
+    // Read-only extension: no GLPI inventory table or record is changed.
     return true;
 }
 

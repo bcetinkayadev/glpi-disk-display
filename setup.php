@@ -1,26 +1,28 @@
 <?php
-
 use Glpi\Plugin\Hooks;
 
-define('PLUGIN_OPSDISKDISPLAY_VERSION', '1.0.0');
+define('PLUGIN_OPSDISKDISPLAY_VERSION', '1.0.1');
 define('PLUGIN_OPSDISKDISPLAY_MIN_GLPI', '12.0.0');
 define('PLUGIN_OPSDISKDISPLAY_MAX_GLPI', '12.0.99');
 
 function plugin_init_opsdiskdisplay()
 {
     global $PLUGIN_HOOKS;
+
+    // Asset paths are relative to the plugin's public/ directory in GLPI 12.
     $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['opsdiskdisplay'][] = 'js/disks.js';
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['opsdiskdisplay'][] = 'css/disks.css';
+    $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['opsdiskdisplay'] = true;
 }
 
 function plugin_version_opsdiskdisplay()
 {
     return [
-        'name' => 'Ops Disk Doluluk Görünümü',
-        'version' => PLUGIN_OPSDISKDISPLAY_VERSION,
-        'author' => 'bcetinkayadev',
-        'license' => 'GPL-2.0-or-later',
-        'homepage' => 'https://github.com/bcetinkayadev/glpi-disk-display',
+        'name'         => 'Ops Disk Doluluk Görünümü',
+        'version'      => PLUGIN_OPSDISKDISPLAY_VERSION,
+        'author'       => 'bcetinkayadev',
+        'license'      => 'GPL-2.0-or-later',
+        'homepage'     => 'https://github.com/bcetinkayadev/glpi-disk-display',
         'requirements' => [
             'glpi' => [
                 'min' => PLUGIN_OPSDISKDISPLAY_MIN_GLPI,
