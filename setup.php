@@ -1,7 +1,9 @@
 <?php
+if (!defined('GLPI_ROOT')) { http_response_code(404); exit; }
+require_once __DIR__ . '/hook.php';
 use Glpi\Plugin\Hooks;
 
-define('PLUGIN_OPSDISKDISPLAY_VERSION', '1.0.1');
+define('PLUGIN_OPSDISKDISPLAY_VERSION', '1.0.2');
 define('PLUGIN_OPSDISKDISPLAY_MIN_GLPI', '12.0.0');
 define('PLUGIN_OPSDISKDISPLAY_MAX_GLPI', '12.0.99');
 
@@ -12,7 +14,7 @@ function plugin_init_opsdiskdisplay()
     // Asset paths are relative to the plugin's public/ directory in GLPI 12.
     $PLUGIN_HOOKS[Hooks::ADD_JAVASCRIPT]['opsdiskdisplay'][] = 'js/disks.js';
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['opsdiskdisplay'][] = 'css/disks.css';
-    $PLUGIN_HOOKS[Hooks::CSRF_COMPLIANT]['opsdiskdisplay'] = true;
+    $PLUGIN_HOOKS['csrf_compliant']['opsdiskdisplay'] = true;
 }
 
 function plugin_version_opsdiskdisplay()

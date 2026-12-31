@@ -5,7 +5,7 @@
  * the storage-unit tab shown by GLPI itself.
  */
 
-require_once dirname(__DIR__, 3) . '/inc/includes.php';
+if (!defined('GLPI_ROOT')) { http_response_code(404); exit; }
 
 header('Content-Type: application/json; charset=UTF-8');
 header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
@@ -47,29 +47,7 @@ if ($ids === [] || count($ids) > 250) {
     ops_disk_json_error(400, 'Geçersiz bilgisayar listesi.');
 }
 
-/**
- * Recognize Windows C: and D: labels in mountpoint, name or device.
- * Accepts C:, C:\, C:/ and strings beginning with a drive prefix.
- */
-function ops_disk_drive_letter(array $disk): ?string
-{
-    foreach (['mountpoint', 'name', 'device'] as $field) {
-        $value = strtoupper(trim((string)($disk[$field] ?? '')));
-        if ($value === '') {
-            continue;
-        }
-
-        if (preg_match('/^([CD]):(?:[\\\\\/].*)?$/', $value, $matches)) {
-            return $matches[1];
-        }
-
-        if (preg_match('/^([CD]):$/', $value, $matches)) {
-            return $matches[1];
-        }
-    }
-
-    return null;
-}
+require_once dirname(__DIR__) . '/inc/drives.php';
 
 $computers = [];
 
