@@ -10,6 +10,14 @@ Show C: and D: disk usage in the GLPI Computers list, using existing inventory d
 | --- | --- | --- |
 | `1.0.2` · Preview | `opsdiskdisplay` | GLPI 12.0.2 · PHP 8.4 · MariaDB 11.8 |
 
+## In GLPI
+
+![Drive usage in the Computers list](docs/images/drives.png)
+
+On DEMO-PC-04, C is 94% full and D is 46% full. Computers with one recorded drive take one line. Agent Control adds the status dots and RDP Shadow adds the connection buttons.
+
+*GLPI 12.0.2 · Turkish interface · Demo data*
+
 ## First run
 
 Open the Computers list. Hover over a drive to inspect its used, free and total capacity. Compare it with the Storage tab. At 80%, 90% and 95% the bar changes to yellow, orange and red respectively. Missing drives have no bar.

@@ -10,6 +10,14 @@ GLPI Bilgisayarlar listesinde C ve D sürücülerinin doluluk oranlarını mevcu
 | --- | --- | --- |
 | `1.0.2` · Ön sürüm | `opsdiskdisplay` | GLPI 12.0.2 · PHP 8.4 · MariaDB 11.8 |
 
+## GLPI ekranı
+
+![Bilgisayar listesinde sürücü doluluğu](docs/images/drives.png)
+
+DEMO-PC-04 üzerinde C sürücüsü %94, D sürücüsü %46 dolu. İkinci sürücü kaydı olmayan bilgisayarlarda tek satır görünür. Soldaki durum işaretlerini Agent Control, bağlantı düğmelerini RDP Shadow ekler.
+
+*GLPI 12.0.2 · Türkçe arayüz · Örnek veriler*
+
 ## İlk kullanım
 
 Bilgisayarlar listesini aç ve sürücünün üzerine gel. Kullanılan, boş ve toplam alanı cihazın disk sekmesiyle karşılaştır. Çubuk %80’de sarıya, %90’da turuncuya ve %95’te kırmızıya döner. Bulunmayan sürücü için çubuk gösterilmez.
